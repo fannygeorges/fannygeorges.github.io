@@ -236,7 +236,7 @@ const cm=[["2026", "Algorithmic Oracles: Spectral Similitude and the Visual Prod
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const H=(y,t,v,u)=>`<div><span>${esc(y)}</span><a href="${esc(u)}">${esc(t)}</a>${v?`. <i>${esc(v)}</i>`:""}</div>`;
 $("hr").innerHTML=pr.slice(0,5).map(a=>H(a[0],a[1],a[2],a[4])).join("");
-const cut=s=>{s=String(s||"").replace(/\s+/g," ").trim();if(s.length<=460)return s;s=s.slice(0,460);return s.slice(0,s.lastIndexOf(" "))+"…"};
+const cut=s=>{s=String(s||"").replace(/<[^>]+>/g," ").replace(/\s+/g," ").trim();if(s.length<=460)return s;s=s.slice(0,460);return s.slice(0,s.lastIndexOf(" "))+"…"};
 const abs=x=>{const e=x.en_abstract_s;if(e)return Array.isArray(e)?e[0]:e;const a=x.abstract_s;if(!a)return "";const L=Array.isArray(a)?a:[a];return L.find(s=>/\b(the|and|of|this|is)\b/i.test(s))||""};
 const B="https://api.archives-ouvertes.fr/search/?wt=json&fl=halId_s,title_s,producedDateY_i,journalTitle_s,bookTitle_s,uri_s,abstract_s,en_abstract_s,authFullName_s";
 const A=(x)=>{const a=(x.authFullName_s||[]).filter(n=>!/Georges/.test(n));const v=(x.journalTitle_s||x.bookTitle_s||"")+(a.length?` (with ${a.join(", ")})`:"");const r=abs(x);return `<div class="pi"><span class="y">${esc(x.producedDateY_i)}</span><b><a href="${esc(x.uri_s)}">${esc(x.title_s?.[0])}</a></b><div class="v">${esc(v)}</div>${r?`<p>${esc(cut(r))} <a href="${esc(x.uri_s)}">Full abstract on HAL</a></p>`:""}</div>`};
